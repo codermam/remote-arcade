@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Play - Remote Arcade</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">REMOTE<span>ARCADE</span></a>
+    <nav></nav>
+  </header>
+  <main>
+    <h1>Player mode</h1>
+    <p class="muted">You are only watching a video and sending key presses. The game runs on the host's PC.</p>
+    <div class="layout">
+      <div>
+        <div class="screen">
+          <video id="video" autoplay muted playsinline tabindex="0"></video>
+          <div id="overlay" class="overlay"><span id="overlayText">Not connected</span></div>
+        </div>
+        <div id="dpad" class="dpad">
+          <button class="up" data-key="ArrowUp" aria-label="Up">▲</button>
+          <button class="left" data-key="ArrowLeft" aria-label="Left">◀</button>
+          <button class="right" data-key="ArrowRight" aria-label="Right">▶</button>
+          <button class="down" data-key="ArrowDown" aria-label="Down">▼</button>
+          <button class="enter" data-key="Enter" aria-label="Restart">Restart</button>
+          <button class="pause" data-key="KeyP" aria-label="Pause">Pause</button>
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <h2 style="margin:0">Connection</h2>
+            <div id="statusBox" class="status idle"><span class="dot"></span><span class="label">Not connected</span></div>
+          </div>
+
+          <div id="inviteInfo" class="muted small" style="margin-top:12px" hidden>You opened an invite link. Joining the session automatically…</div>
+          <div id="manualBox" style="margin-top:12px">
+            <label class="muted small" for="roomInput" style="display:block">Paste the invite link from the host</label>
+            <input id="roomInput" class="textinput" style="width:100%;margin-top:4px" autocomplete="off" spellcheck="false" placeholder="https://…/play/…">
+          </div>
+
+          <div class="row" style="margin-top:12px">
+            <button id="connectBtn" class="btn">Connect</button>
+            <button id="disconnectBtn" class="btn danger" disabled>Disconnect</button>
+            <button id="fullscreenBtn" class="btn secondary small" disabled>Fullscreen</button>
+          </div>
+          <div id="notice" class="notice" style="margin-top:12px" hidden></div>
+          <div id="errorBox" class="error" style="margin-top:12px" hidden></div>
+        </div>
+
+        <div class="card">
+          <h2>Live info</h2>
+          <div class="stats">
+            <div><small>Video</small><b id="statFps">-</b></div>
+            <div><small>Bitrate</small><b id="statBitrate">-</b></div>
+            <div><small>Latency</small><b id="statRtt">-</b></div>
+            <div><small>Route</small><b id="statRoute">-</b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Controls</h2>
+          <ul class="small">
+            <li>Move: arrow keys or <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> (on-screen buttons on touch devices)</li>
+            <li>Pause: <span class="kbd">P</span></li>
+            <li>Restart after game over: <span class="kbd">Enter</span></li>
+          </ul>
+          <p class="muted small">Eat all dots, avoid the ghosts, grab a big white pellet to turn the tables.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remote Arcade - Browser Game Streaming Prototype</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">REMOTE<span>ARCADE</span></a>
+    <nav><a href="/host.html">Host</a></nav>
+  </header>
+  <main>
+    <h1>Play a game that runs on a friend's PC</h1>
+    <p class="lead">The host's computer runs the game and draws the graphics. You only receive live video in your browser and send your key presses back. No install, no powerful hardware, any network.</p>
+
+    <div class="cards">
+      <div class="card glow">
+        <h2>I'm the host</h2>
+        <p class="muted">Use the PC that will run the game.</p>
+        <ol>
+          <li>Open the Host page and enter the host password</li>
+          <li>Click <b>Start session</b></li>
+          <li>Click <b>Copy link</b> and send it to your friend</li>
+          <li>Click <b>Allow</b> when your friend asks to join</li>
+        </ol>
+        <a class="btn" href="/host.html">Open host page</a>
+      </div>
+      <div class="card glow">
+        <h2>I'm the player</h2>
+        <p class="muted">You need the invite link from the host.</p>
+        <ol>
+          <li>Open the invite link (it looks like <code>/play/…</code>)</li>
+          <li>Wait while the host approves you</li>
+          <li>Play with the arrow keys or <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> (on-screen buttons on phones)</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How it works</h2>
+      <p class="muted">The game runs inside the host's browser tab and is captured as a real video stream. A WebRTC connection sends that video to the player, directly when possible or through a relay (TURN) when the network blocks direct connections. Key presses travel back over a WebRTC data channel. The website only introduces the two browsers to each other - it never sees the video or the keys.</p>
+    </div>
+  </main>
+</body>
+</html>

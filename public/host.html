@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Host - Remote Arcade</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">REMOTE<span>ARCADE</span></a>
+    <nav><a href="/host.html">Host</a></nav>
+  </header>
+  <main>
+    <h1>Host mode <span id="relayBadge" class="badge" hidden>Relay-only test mode</span></h1>
+    <p class="muted">The game below runs on <b>this</b> PC. Keep this tab visible (not minimized) while streaming.</p>
+    <div class="layout">
+      <div class="screen"><canvas id="gameCanvas"></canvas></div>
+
+      <aside class="stack">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <h2 style="margin:0">Session</h2>
+            <div id="statusBox" class="status idle"><span class="dot"></span><span class="label">Not started</span></div>
+          </div>
+
+          <label class="muted small" for="hostKeyInput" style="display:block;margin-top:12px">Host password <span class="muted">(leave empty when testing on your own PC)</span></label>
+          <input id="hostKeyInput" class="textinput" style="width:100%;margin-top:4px" type="password" autocomplete="off" placeholder="Host password">
+
+          <div class="row" style="margin-top:12px">
+            <button id="startBtn" class="btn">Start session</button>
+            <button id="stopBtn" class="btn danger" disabled>Stop session</button>
+          </div>
+
+          <div id="inviteBox" hidden style="margin-top:14px">
+            <div class="muted small">Invite link - send this to your friend</div>
+            <div class="linkrow">
+              <input id="inviteLink" class="linkinput" readonly>
+              <button id="copyBtn" class="btn small">Copy link</button>
+            </div>
+            <div id="linkNote" class="muted small" style="margin-top:6px"></div>
+          </div>
+
+          <div id="turnInfo" class="muted small" style="margin-top:10px"></div>
+          <div id="notice" class="notice" style="margin-top:12px" hidden></div>
+          <div id="errorBox" class="error" style="margin-top:12px" hidden></div>
+        </div>
+
+        <div id="approvePanel" class="approve" hidden>
+          <b>Connection request</b>
+          <div id="approveText" class="small" style="margin:6px 0 10px"></div>
+          <div class="row">
+            <button id="allowBtn" class="btn small">Allow</button>
+            <button id="denyBtn" class="btn small secondary">Reject</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live info</h2>
+          <div class="stats">
+            <div><small>Video</small><b id="statFps">-</b></div>
+            <div><small>Bitrate</small><b id="statBitrate">-</b></div>
+            <div><small>Latency</small><b id="statRtt">-</b></div>
+            <div><small>Route</small><b id="statRoute">-</b></div>
+          </div>
+          <div id="inputLog" class="muted small" style="margin-top:10px">Last remote key: none yet</div>
+          <div class="row" style="margin-top:10px">
+            <button id="kickBtn" class="btn small secondary" disabled>Remove player</button>
+            <label class="small muted"><input type="checkbox" id="localKeys" checked> Host keyboard also controls game</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Instructions</h2>
+          <ol class="small">
+            <li>Click <b>Start session</b>, then <b>Copy link</b>.</li>
+            <li>Send the link to your friend (any device, any network).</li>
+            <li>When they open it, click <b>Allow</b> here.</li>
+            <li>Remote keys: arrows / WASD, <span class="kbd">P</span> pause, <span class="kbd">Enter</span> restart.</li>
+          </ol>
+          <p class="small muted">Only share the link with people you trust. Anyone with the link can <i>ask</i> to join, but nobody plays until you click Allow.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/game.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

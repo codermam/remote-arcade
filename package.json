@@ -1,0 +1,16 @@
+{
+  "name": "game-stream-prototype",
+  "version": "0.2.0",
+  "description": "Browser-based remote game streaming prototype (WebRTC) with public invite links",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "ws": "^8.17.0"
+  }
+}
